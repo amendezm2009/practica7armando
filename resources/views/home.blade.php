@@ -14,7 +14,10 @@
                         </div>
                     @endif
 
-                    {{ __('You are logged in!') }}
+                    <h4>¡Hola, {{ Auth::user()->name }} !</h4>
+
+                    Aquí se muestra el contenido protegido para usuarios autenticados.
+                    
                 </div>
             </div>
         </div>

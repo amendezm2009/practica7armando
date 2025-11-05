@@ -15,6 +15,9 @@
 
     <!-- Scripts -->
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+
+    <!-- Page-specific styles -->
+    @stack('styles')
 </head>
 <body>
     <div id="app">
@@ -51,13 +54,11 @@
                         @else
                             <li class="nav-item dropdown">
                                 <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                                    {{ Auth::user()->name }}
+                                    Bienvenido {{ Auth::user()->name }}
                                 </a>
 
                                 <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                                    <a class="dropdown-item" href="{{ route('logout') }}"
-                                       onclick="event.preventDefault();
-                                                     document.getElementById('logout-form').submit();">
+                                    <a class="dropdown-item" href="{{ route('logout') }}">
                                         {{ __('Logout') }}
                                     </a>
 
@@ -76,5 +77,26 @@
             @yield('content')
         </main>
     </div>
+    @stack('scripts')
+
+    <script>
+        $(document).ready(function() {
+            @guest
+                // Redirect if cached page accessed without authentication
+                $(window).on('pageshow', function(event) {
+                    if (event.originalEvent && event.originalEvent.persisted) {
+                        window.location.replace('/');
+                    }
+                });
+            @endguest
+
+            @auth
+                // usuarios autentificados, redireccionarlos a su home
+                if (window.location.pathname.includes('login') || window.location.pathname.includes('register')) {
+                    window.location.replace('/home');
+                }
+            @endauth
+        });
+    </script>
 </body>
 </html>
