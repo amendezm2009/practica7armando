@@ -1,11 +1,11 @@
 <x-layout>
-    
+
     <?php
-        // $products = [
-        //     ['id' => 1, 'name' => 'Coca600ml', 'description' => 'Coca cola de 600 grs', 'price' => 18.00],
-        //     ['id' => 2, 'name' => 'Coca1lt', 'description' => 'Coca cola de 1 litro', 'price' => 38.00],
-        // ];
-    ?>
+// $products = [
+//     ['id' => 1, 'name' => 'Coca600ml', 'description' => 'Coca cola de 600 grs', 'price' => 18.00],
+//     ['id' => 2, 'name' => 'Coca1lt', 'description' => 'Coca cola de 1 litro', 'price' => 38.00],
+// ];
+?>
     <div class="container">
         <div class="row my-4 mx-1">
             <div class="d-flex justify-content-between align-items-center">
@@ -22,6 +22,7 @@
                 <table id="myTable" class="table table-striped table-hover">
                     <thead>
                         <tr>
+                            <th>Imagen</th>
                             <th>Name</th>
                             <th>Description</th>
                             <th>Price</th>
@@ -62,11 +63,17 @@
                 type: 'GET'
             },
             columns: [
+                {
+                    data: 'image',
+                    orderable: false,
+                    searchable: false,
+                    width: '80px'
+                },
                 { data: 'name' },
                 { data: 'description' },
                 { data: 'price' },
-                { 
-                    data: 'actions', 
+                {
+                    data: 'actions',
                     orderable: false,
                     searchable: false
                 }
@@ -88,15 +95,15 @@
                 .append($('<input>', {type: 'hidden', name: '_method', value: 'DELETE'}))
                 .appendTo('body')
                 .submit()
-                .remove();            
+                .remove();
             }
-        }   
+        }
         // Obtener de la sessión el mensaje de éxito o error
         @if (session('success'))
             alert (`{{ session('success') }}`);
             // Opcional: Recarga la tabla después de agregar/eliminar
             // $('#myTable').DataTable().ajax.reload(null, false); // false para no resetear paginación
-        @endif  
+        @endif
     </script>
     @endsection
 
