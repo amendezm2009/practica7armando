@@ -49,15 +49,6 @@ Route::get("password/confirm", [
 ])->name("password.confirm");
 Route::post("password/confirm", [ConfirmPasswordController::class, "confirm"]);
 
-// Route::group(['prefix' => 'password', 'as' => 'password.'], function () {
-//     Route::get("/reset", [ForgotPasswordController::class, "showLinkRequestForm",])->name("request");
-//     Route::post("/email", [ForgotPasswordController::class,"sendResetLinkEmail",])->name("email");
-
-// });
-
-// Route::get("/home", [HomeController::class, "index"])->name("home")
-//     ->middleware(["auth", "security:auth"]);
-
 Route::middleware(["auth", "security:auth"])->group(function () {
     Route::get("/home", [HomeController::class, "index"])->name("home");
 
@@ -78,30 +69,5 @@ Route::middleware(["auth", "security:auth"])->group(function () {
         ProductController::class,
         "downloadImage",
     ])->name("products.download-image");
-
-    Route::post("test-upload", function (Request $request) {
-        Log::info("Test upload - Request data:", $request->all());
-        Log::info("Test upload - Has file:", [
-            "has_file" => $request->hasFile("test_image"),
-            "files" => $request->allFiles(),
-        ]);
-
-        if ($request->hasFile("test_image")) {
-            $file = $request->file("test_image");
-            $fileService = new \App\Services\FileService();
-
-            $result = $fileService->upload($file, "test");
-
-            return response()->json([
-                "success" => true,
-                "result" => $result,
-            ]);
-        }
-
-        return response()->json([
-            "success" => false,
-            "message" => "No file received",
-        ]);
-    })->name("test-upload.post");
 
 });
