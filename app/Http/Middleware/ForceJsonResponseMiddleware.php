@@ -32,8 +32,8 @@ class ForceJsonResponseMiddleware
                 $request->isMethod("PATCH")
             ) {
                 if (
-                    !$request->hasHeader("Content-Type") &&
-                    !$request->hasFile()
+                    !$request->hasHeader("Content-Type") 
+                    && !$request->hasFile()
                 ) {
                     $request->headers->set("Content-Type", "application/json");
                 }

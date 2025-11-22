@@ -45,27 +45,23 @@ Route::middleware("auth:sanctum")->group(function () {
 
     // Rutas de productos (CRUD completo)
     Route::name('api.products.')->prefix('products')->group(function () {
-        
-        Route::apiResource("/", ProductController::class)->parameters([
-            "" => "product" // Asegura que el parámetro se llame {product}
+        // Rutas adicionales primero para evitar colisiones con {product}
+        Route::get('/statistics', [ProductController::class, 'stats'])
+            ->name('stats');
+
+        Route::post('/{product}/upload-image', [
+            ProductController::class,
+            'uploadImage',
+        ])->name('upload-image');
+
+        Route::delete('/{product}/image', [
+            ProductController::class,
+            'deleteImage',
+        ])->name('delete-image');
+
+        Route::apiResource('/', ProductController::class)->parameters([
+            '' => 'product',
         ]);
-
-        // Rutas adicionales
-        // GET /api/products/statistics
-        Route::get("/statistics", [ProductController::class, "stats"])
-             ->name('stats'); // Nombre: api.products.stats
-
-        // POST /api/products/{product}/upload-image
-        Route::post("/{product}/upload-image", [
-            ProductController::class,
-            "uploadImage",
-        ])->name('upload-image'); // Nombre: api.products.upload-image
-
-        // DELETE /api/products/{product}/image
-        Route::delete("/{product}/image", [
-            ProductController::class,
-            "deleteImage",
-        ])->name('delete-image'); // Nombre: api.products.delete-image
     });
 
 });
