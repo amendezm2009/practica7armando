@@ -4,6 +4,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\Api\CompanyController;
+
+use App\Http\Controllers\Api\UserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -61,6 +64,34 @@ Route::middleware("auth:sanctum")->group(function () {
 
         Route::apiResource('/', ProductController::class)->parameters([
             '' => 'product',
+        ]);
+    });
+
+    // Rutas de empresas (CRUD completo)
+    Route::name('api.companies.')->prefix('companies')->group(function () {
+        Route::apiResource('/', CompanyController::class)->parameters([
+            '' => 'company',
+        ]);
+    });
+
+    // Rutas de usuarios (CRUD completo)
+    Route::name('api.users.')->prefix('users')->group(function () {
+        // Rutas adicionales primero para evitar colisiones con {user}
+        Route::get('/statistics', [UserController::class, 'stats'])
+            ->name('stats');
+
+        Route::post('/{user}/upload-avatar', [
+            UserController::class,
+            'uploadAvatar',
+        ])->name('upload-avatar');
+
+        Route::delete('/{user}/avatar', [
+            UserController::class,
+            'deleteAvatar',
+        ])->name('delete-avatar');
+
+        Route::apiResource('/', UserController::class)->parameters([
+            '' => 'user',
         ]);
     });
 

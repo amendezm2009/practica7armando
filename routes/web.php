@@ -10,6 +10,9 @@ use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\ConfirmPasswordController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\CompanyController;
+
+use App\Http\Controllers\UserController;
 
 Route::get("/", function () {
     return view("welcome-simple");
@@ -52,15 +55,16 @@ Route::post("password/confirm", [ConfirmPasswordController::class, "confirm"]);
 Route::middleware(["auth", "security:auth"])->group(function () {
     Route::get("/home", [HomeController::class, "index"])->name("home");
 
+    // Rutas de productos
     Route::resource("products", ProductController::class)->except([
         "show",
         "update",
     ]);
     Route::get("productos", [ProductController::class, "index"])->name(
-        "products.index",
+        "productos.index",
     );
     Route::get("productos/agregar", [ProductController::class, "create"])->name(
-        "products.create",
+        "productos.create",
     );
     Route::get("products/data", [ProductController::class, "dataTable"])->name(
         "products.data",
@@ -69,5 +73,22 @@ Route::middleware(["auth", "security:auth"])->group(function () {
         ProductController::class,
         "downloadImage",
     ])->name("products.download-image");
+
+    // Rutas de empresas
+    Route::resource('companies', CompanyController::class)->except(['show', 'update']);
+    Route::get('companies/data', [CompanyController::class, 'dataTable'])->name('companies.data');
+
+    // Rutas de usuarios
+    Route::resource("users", UserController::class)->except([
+        "show",
+        "update",
+    ]);
+    Route::get("users/data", [UserController::class, "dataTable"])->name(
+        "users.data",
+    );
+    Route::get("users/{user}/download-avatar", [
+        UserController::class,
+        "downloadAvatar",
+    ])->name("users.download-avatar");
 
 });

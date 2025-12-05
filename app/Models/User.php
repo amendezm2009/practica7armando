@@ -18,7 +18,7 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
-    protected $fillable = ["name", "email", "password"];
+    protected $fillable = ["name", "email", "password", "avatar"];
 
     /**
      * The attributes that should be hidden for serialization.
@@ -38,5 +38,29 @@ class User extends Authenticatable
             "email_verified_at" => "datetime",
             "password" => "hashed",
         ];
+    }
+
+    /**
+     * Get the avatar URL attribute
+     *
+     * @return string|null
+     */
+    public function getAvatarUrlAttribute(): ?string
+    {
+        if ($this->avatar) {
+            return asset("storage/" . $this->avatar);
+        }
+        return null;
+    }
+
+    /**
+     * Check if user has avatar
+     *
+     * @return bool
+     */
+    public function hasAvatar(): bool
+    {
+        return !empty($this->avatar) &&
+            \Illuminate\Support\Facades\Storage::disk("public")->exists($this->avatar);
     }
 }
