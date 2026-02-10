@@ -78,17 +78,19 @@ Route::middleware(["auth", "security:auth"])->group(function () {
     Route::resource('companies', CompanyController::class)->except(['show', 'update']);
     Route::get('companies/data', [CompanyController::class, 'dataTable'])->name('companies.data');
 
-    // Rutas de usuarios
-    Route::resource("users", UserController::class)->except([
-        "show",
-        "update",
-    ]);
-    Route::get("users/data", [UserController::class, "dataTable"])->name(
-        "users.data",
-    );
-    Route::get("users/{user}/download-avatar", [
-        UserController::class,
-        "downloadAvatar",
-    ])->name("users.download-avatar");
+    // Rutas de usuarios (Solo Admin)
+    Route::middleware(["role:admin"])->group(function () {
+        Route::resource("users", UserController::class)->except([
+            "show",
+            "update",
+        ]);
+        Route::get("users/data", [UserController::class, "dataTable"])->name(
+            "users.data",
+        );
+        Route::get("users/{user}/download-avatar", [
+            UserController::class,
+            "downloadAvatar",
+        ])->name("users.download-avatar");
+    });
 
 });

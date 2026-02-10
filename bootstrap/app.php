@@ -25,6 +25,9 @@ return Application::configure(basePath: dirname(__DIR__))
                 \Laravel\Sanctum\Http\Middleware\CheckAbilities::class,
             "ability" =>
                 \Laravel\Sanctum\Http\Middleware\CheckForAnyAbility::class,
+            "role" => \Spatie\Permission\Middleware\RoleMiddleware::class,
+            "permission" => \Spatie\Permission\Middleware\PermissionMiddleware::class,
+            "role_or_permission" => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
         ]);
 
         // Configurar middleware para APIs
@@ -42,10 +45,7 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // Manejar excepciones de autenticación para APIs
-        $exceptions->render(function (
-            \Illuminate\Auth\AuthenticationException $e,
-            $request,
-        ) {
+        $exceptions->render(function (\Illuminate\Auth\AuthenticationException $e, $request, ) {
             if ($request->is("api/*") || $request->expectsJson()) {
                 return response()->json(
                     [
@@ -62,10 +62,7 @@ return Application::configure(basePath: dirname(__DIR__))
         });
 
         // Manejar otras excepciones para APIs
-        $exceptions->render(function (
-            \Symfony\Component\HttpKernel\Exception\NotFoundHttpException $e,
-            $request,
-        ) {
+        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\NotFoundHttpException $e, $request, ) {
             if ($request->is("api/*") || $request->expectsJson()) {
                 return response()->json(
                     [
@@ -78,10 +75,7 @@ return Application::configure(basePath: dirname(__DIR__))
             }
         });
 
-        $exceptions->render(function (
-            \Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException $e,
-            $request,
-        ) {
+        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException $e, $request, ) {
             if ($request->is("api/*") || $request->expectsJson()) {
                 return response()->json(
                     [
@@ -96,4 +90,3 @@ return Application::configure(basePath: dirname(__DIR__))
         });
     })
     ->create();
-    
