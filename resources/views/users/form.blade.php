@@ -72,6 +72,7 @@
 
     @section('js')
         <script>
+            // Faltaba este comentario
             (function() {
                 'use strict';
                 var forms = document.querySelectorAll('.needs-validation');
